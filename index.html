@@ -20,7 +20,7 @@
     <meta name="description" content="Mapa interactivo del sector Urseza, junto al canal El Macho, Machala: uso del suelo, población, vías, relieve, riesgo de inundación, escuelas, salud y propuestas.">
 <meta name="author" content="Pachar Cordova Justin; Salinas Saraguro Jorge">
 <meta name="theme-color" content="#0D0D0D">
-<link rel="icon" href="vista/utmach.webp"><link rel="stylesheet" href="vista/letra.css?v=771f1d9e"><link rel="stylesheet" href="vista/estilo.css?v=72edea14">
+<link rel="icon" href="vista/utmach.webp"><link rel="stylesheet" href="vista/letra.css?v=bd36aa8f"><link rel="stylesheet" href="vista/estilo.css?v=72edea14">
 </head>
     <body>
         <div id="cielo"></div><div id="map"></div><canvas id="c1"></canvas><canvas id="c2"></canvas><div id="ui"></div><section id="portada"></section>
@@ -48,6 +48,7 @@
         <script src="data/Equipamientos_14.js"></script>
         <script src="data/Escuelasysalud_15.js"></script>
         <script src="data/Centrodesaludpropuesto_16.js"></script>
+        <script src="data/Inicioyfindelcauce_17.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:20, minZoom:10
@@ -198,8 +199,8 @@
         function pop_Cauceprincipal_2(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">Modelo de altura</th>\
-                        <td>' + (feature.properties['modelo'] !== null ? autolinker.link(String(feature.properties['modelo']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Nombre</th>\
+                        <td>' + (feature.properties['nombre'] !== null ? autolinker.link(String(feature.properties['nombre']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <th scope="row">Longitud</th>\
@@ -1384,9 +1385,86 @@
             },
         });
         bounds_group.addLayer(layer_Centrodesaludpropuesto_16);
+        function pop_Inicioyfindelcauce_17(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Punto</th>\
+                        <td>' + (feature.properties['t_punto'] !== null ? autolinker.link(String(feature.properties['t_punto']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Este (m)</th>\
+                        <td>' + (feature.properties['t_este'] !== null ? autolinker.link(String(feature.properties['t_este']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Norte (m)</th>\
+                        <td>' + (feature.properties['t_norte'] !== null ? autolinker.link(String(feature.properties['t_norte']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Inicioyfindelcauce_17_0(feature) {
+            switch(String(feature.properties['punto'])) {
+                case 'Inicio':
+                    return {
+                pane: 'pane_Inicioyfindelcauce_17',
+                radius: 8.8,
+                opacity: 1,
+                color: 'rgba(13,13,13,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,184,74,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Fin':
+                    return {
+                pane: 'pane_Inicioyfindelcauce_17',
+                radius: 8.8,
+                opacity: 1,
+                color: 'rgba(13,13,13,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(230,0,46,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Inicioyfindelcauce_17');
+        map.getPane('pane_Inicioyfindelcauce_17').style.zIndex = 417;
+        map.getPane('pane_Inicioyfindelcauce_17').style['mix-blend-mode'] = 'normal';
+        var layer_Inicioyfindelcauce_17 = new L.geoJson(json_Inicioyfindelcauce_17, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Inicioyfindelcauce_17',
+            layerName: 'layer_Inicioyfindelcauce_17',
+            pane: 'pane_Inicioyfindelcauce_17',
+            onEachFeature: pop_Inicioyfindelcauce_17,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_Inicioyfindelcauce_17_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_Inicioyfindelcauce_17);
         setBounds();
         </script>        
-    <script src="vista/datos.js?v=3f6a74e9"></script>
-<script src="vista/app.js?v=3b33f612"></script>
+    <script src="vista/datos.js?v=a0fce6f9"></script>
+<script src="vista/app.js?v=cf38dcaf"></script>
 </body>
 </html>
